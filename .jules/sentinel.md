@@ -1,0 +1,4 @@
+## 2024-05-28 - [Memory Unsafety in Network Packet Parsing]
+**Vulnerability:** Use of `unsafe { std::ptr::read_unaligned(...) }` directly on network-provided slices (`buf` or `payload` from UDP sockets) without strict length validation or validating byte representation, creating potential for Out-Of-Bounds reads, undefined behavior, and potential SIGBUS crashes on architectures like ARM/Xtensa.
+**Learning:** Found multiple instances where the codebase was parsing control packets (e.g., `ExternalIoHeader`, `RouteUpdate`, `SpikeBatchHeaderV2`) from UDP datagrams using raw pointers. The codebase had some length checks but missed others (e.g. `SpikeBatchHeaderV2` and `ExternalIoHeader`).
+**Prevention:** Always use the `bytemuck::pod_read_unaligned` crate function for safe conversions from byte slices to Pod types. Ensure all parsed structures derive `Pod` and `Zeroable`, and validate `slice.len() >= size_of::<T>()` *before* attempting to cast the slice.
