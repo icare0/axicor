@@ -1,0 +1,3 @@
+## 2024-05-08 - [Text Contrast and Legibility on Dark-Mode Matplotlib Dashboards]
+**Learning:** In dark-mode Matplotlib dashboards (like `live_dashboard.py`), text layered over moving data grids or plot lines can become extremely difficult to read due to low contrast and visual interference. Using medium-gray text (e.g., `#aaa` or `#444`) without a proper backdrop makes it prone to getting lost.
+**Action:** Always ensure overlaid text in dark-mode plots uses high-contrast foreground colors (e.g., `#cccccc` or `#ffffff`). More importantly, encapsulate the text with a semi-transparent, dark bounding box (`bbox=dict(fc='#050505', alpha=0.8, ec='none')`) to isolate it from underlying visual noise while maintaining the dashboard aesthetic.

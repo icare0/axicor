@@ -78,12 +78,12 @@ def add_info_line(key, label, color):
                  transform=ax1.transAxes, color=color, 
                  family='monospace', fontsize=10, fontweight='bold',
                  verticalalignment='top',
-                 bbox=dict(boxstyle='round,pad=0.2', fc='#000', alpha=0.6, ec='none'))
+                 bbox=dict(boxstyle='round,pad=0.2', fc='#050505', alpha=0.8, ec='none'))
     info_items[key] = t
     y_pos -= 0.035
 
 add_info_line('status', 'MODE', '#fff')
-add_info_line('ep',     'EPISODE', '#aaa')
+add_info_line('ep',     'EPISODE', '#cccccc')
 add_info_line('cur',    'CURRENT', '#fff')
 add_info_line('s25',    'SMA-25 ', C_SMA25)
 add_info_line('s100',   'SMA-100', C_SMA100)
@@ -91,7 +91,8 @@ add_info_line('s300',   'SMA-300', C_SMA300)
 add_info_line('tps',    'TPS    ', C_TPS)
 
 ax1.text(0.98, 0.02, 'Arrows: Scroll | P: Pause | R: Reset | S: Screenshot', 
-         transform=ax1.transAxes, color='#444', ha='right', fontsize=8)
+         transform=ax1.transAxes, color='#cccccc', ha='right', fontsize=8,
+         bbox=dict(boxstyle='round,pad=0.2', fc='#050505', alpha=0.8, ec='none'))
 
 def on_key(event):
     global view_offset, is_paused
