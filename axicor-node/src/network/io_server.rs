@@ -160,13 +160,15 @@ impl ExternalIoServer {
         }
 
         // [DOD FIX] Safe unaligned stack read. Prevents SIGBUS on ARM/Xtensa.
-        let header =
-            unsafe { std::ptr::read_unaligned(payload.as_ptr() as *const ExternalIoHeader) };
+        let header = bytemuck::pod_read_unaligned::<ExternalIoHeader>(
+            &payload[..std::mem::size_of::<ExternalIoHeader>()],
+        );
 
         if header.magic == axicor_core::ipc::ROUT_MAGIC {
             if payload.len() >= std::mem::size_of::<RouteUpdate>() {
-                let update =
-                    unsafe { std::ptr::read_unaligned(payload.as_ptr() as *const RouteUpdate) };
+                let update = bytemuck::pod_read_unaligned::<RouteUpdate>(
+                    &payload[..std::mem::size_of::<RouteUpdate>()],
+                );
 
                 // [DOD FIX] O(1) Zero-Cost Auth
                 if update.cluster_secret != self.cluster_secret {
@@ -311,7 +313,10 @@ impl ExternalIoServer {
         let total_size = std::mem::size_of::<ExternalIoHeader>() + output_bytes;
 
         if total_size > axicor_core::constants::MAX_UDP_PAYLOAD {
-            tracing::warn!("[Egress] Dropping batch: {} bytes exceeds UDP MTU (Heap Protection)", total_size);
+            tracing::warn!(
+                "[Egress] Dropping batch: {} bytes exceeds UDP MTU (Heap Protection)",
+                total_size
+            );
             return;
         }
 

@@ -1,0 +1,4 @@
+## 2025-05-10 - [CRITICAL] Fix memory safety vulnerability in network payload parsing
+**Vulnerability:** Untrusted network data was being read directly into Rust memory structs (`SpikeBatchHeaderV2`, `RouteUpdate`, `ExternalIoHeader`) via `unsafe { std::ptr::read_unaligned(...) }`. This could lead to memory corruption, out-of-bounds reads, or other undefined behavior if the data is malformed.
+**Learning:** This zero-copy strategy, while fast and preventing SIGBUS faults on certain architectures, bypassed Rust's safety guarantees when dealing with untrusted incoming network payloads, introducing a critical memory safety flaw.
+**Prevention:** Use `bytemuck::pod_read_unaligned::<T>()` to safely parse byte slices into Pod structs. `bytemuck` ensures compile-time validation that the types can safely be treated as plain old data, effectively replacing `unsafe` while maintaining zero-cost deserialization.

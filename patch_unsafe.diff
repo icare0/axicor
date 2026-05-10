@@ -1,0 +1,8 @@
+<<<<<<< SEARCH
+        // [DOD FIX] Safe unaligned stack read. Prevents SIGBUS on ARM/Xtensa.
+        let header =
+            unsafe { std::ptr::read_unaligned(payload.as_ptr() as *const ExternalIoHeader) };
+=======
+        // [DOD FIX] Safe unaligned stack read. Prevents SIGBUS on ARM/Xtensa.
+        let header = bytemuck::pod_read_unaligned::<ExternalIoHeader>(payload);
+>>>>>>> REPLACE
