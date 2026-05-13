@@ -1,0 +1,3 @@
+## 2024-11-25 - Matplotlib Dark Dashboard Text Contrast
+**Learning:** In dark-mode Matplotlib dashboards (like `live_dashboard.py`), dark text (e.g., `#444`) directly on dark plot axes (`#050505`) with gridlines is completely unreadable and fails basic accessibility contrast checks. It also blends into the data plots.
+**Action:** Always use high-contrast colors (e.g., `#cccccc`) and overlay text directly on plot axes with a semi-transparent dark bounding box (`bbox=dict(fc='#050505', alpha=0.8, ec='none')`) to ensure it remains readable against underlying data grids and backgrounds.
