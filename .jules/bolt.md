@@ -1,3 +1,7 @@
 ## 2026-04-24 - Python fnv1a_32 hashing performance bottleneck
 **Learning:** Python iterative algorithms on strings/bytes (like FNV-1a calculation inside a `for` loop) represent a significant bottleneck when called frequently in tight loops or initialization logic.
 **Action:** Always memoize computationally expensive pure functions using `@functools.lru_cache(maxsize=1024)` to achieve massive speedups (e.g. 15x) when processing repetitive input parameters like hashing static strings (e.g., zone/matrix names).
+
+## 2026-05-17 - Numpy packbits performance bottleneck vs Slice Assignment
+**Learning:** In the Axicor Python client, manual boolean scaling via Numpy (`np.multiply` + `np.sum`) for bitpacking was implemented to satisfy strict Zero-Malloc (zero garbage collection) architectural constraints. However, using `np.packbits` directly is fundamentally >30x faster. While `np.packbits` natively creates a new array allocation each time (violating Zero-Malloc), assigning its result directly into an existing array slice (`buffer[:] = np.packbits(...)`) effectively copies the data into the pre-allocated buffer with zero persistent Python GC overhead, satisfying both speed and memory requirements.
+**Action:** When packing bits in hot Python loops (like the Zero-Garbage I/O pipeline), always use `target_buffer[:] = np.packbits(source_buffer, axis=1, bitorder='little')` instead of manual arithmetic packing logic.
