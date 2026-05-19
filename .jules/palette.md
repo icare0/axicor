@@ -1,0 +1,3 @@
+## 2024-05-19 - Improved Matplotlib dark mode readability
+**Learning:** Text overlays on plotting axes in dark mode dashboards can become unreadable when placed directly over data grids or lines.
+**Action:** Always use high-contrast text colors (e.g., `#cccccc`) and a semi-transparent dark bounding box (`bbox=dict(fc='#050505', alpha=0.8, ec='none')`) to ensure text remains readable against underlying data without obscuring it completely.
