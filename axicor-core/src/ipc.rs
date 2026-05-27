@@ -109,7 +109,10 @@ pub fn shm_posix_name(zone_hash: u32) -> String {
 pub fn default_socket_path(zone_hash: u32) -> String {
     #[cfg(unix)]
     {
-        format!("/tmp/axicor_baker_{:08X}.sock", zone_hash)
+        std::env::temp_dir()
+            .join(format!("axicor_baker_{:08X}.sock", zone_hash))
+            .to_string_lossy()
+            .into_owned()
     }
     #[cfg(windows)]
     {
