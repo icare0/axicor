@@ -109,7 +109,10 @@ pub fn shm_posix_name(zone_hash: u32) -> String {
 pub fn default_socket_path(zone_hash: u32) -> String {
     #[cfg(unix)]
     {
-        format!("/tmp/axicor_baker_{:08X}.sock", zone_hash)
+        std::env::temp_dir()
+            .join(format!("axicor_baker_{:08X}.sock", zone_hash))
+            .to_string_lossy()
+            .into_owned()
     }
     #[cfg(windows)]
     {
@@ -670,12 +673,12 @@ pub const MAX_EPHYS_TICKS: usize = 10_000;
 #[repr(C, align(64))]
 pub struct EphysShm {
     pub magic: u32,
-    pub state: u32,       // 0=Idle, 1=Trigger, 2=Busy, 3=Done
+    pub state: u32, // 0=Idle, 1=Trigger, 2=Busy, 3=Done
     pub count: u32,
     pub max_ticks: u32,
     pub current_tick: u32,
     pub _pad: [u32; 11],
-    
+
     pub target_tids: [u32; MAX_EPHYS_TARGETS],
     pub injection_uv: [i32; MAX_EPHYS_TARGETS],
     // Flat 2D Array: [target_idx][tick_idx]
@@ -690,7 +693,11 @@ const _: () = assert!(
 pub fn ephys_shm_path(zone_hash: u32) -> std::path::PathBuf {
     let filename = format!("axicor_ephys_{:08X}.shm", zone_hash);
     #[cfg(unix)]
-    { std::path::PathBuf::from("/dev/shm").join(filename) }
+    {
+        std::path::PathBuf::from("/dev/shm").join(filename)
+    }
     #[cfg(windows)]
-    { std::env::temp_dir().join(filename) }
+    {
+        std::env::temp_dir().join(filename)
+    }
 }
