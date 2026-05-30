@@ -42,6 +42,9 @@ class RetinaEncoder:
 
         self._bool_buffer = np.zeros(self.padded_N, dtype=np.bool_)
         self._batch_bool_buffer = np.zeros((self.B, self.padded_N), dtype=np.bool_)
+        self._packed_buffer = np.zeros((self.B, self.bytes_per_tick), dtype=np.uint8)
+        self._powers = np.array([1, 2, 4, 8, 16, 32, 64, 128], dtype=np.uint8)
+        self._bits_view = self._batch_bool_buffer.view(np.uint8).reshape(self.B, self.bytes_per_tick, 8)
 
     def encode_into(self, frame_bgr: np.ndarray, tx_view: memoryview) -> int:
         if frame_bgr.shape[:2] != (self.H, self.W):
@@ -88,7 +91,7 @@ class RetinaEncoder:
         self._batch_bool_buffer[3, :] = self._bool_buffer
 
         # 4. Strict C-ABI Packing (Little-Endian)
-        packed = np.packbits(self._batch_bool_buffer, bitorder='little', axis=1)
-        tx_view[:self.total_bytes] = packed.ravel()
+        np.dot(self._bits_view, self._powers, out=self._packed_buffer)
+        tx_view[:self.total_bytes] = self._packed_buffer.ravel()
 
         return self.total_bytes
