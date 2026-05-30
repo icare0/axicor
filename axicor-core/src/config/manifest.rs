@@ -23,8 +23,8 @@ pub struct ManifestVariant {
     pub synapse_refractory_period: u8,
     pub signal_propagation_length: u8,
     pub is_inhibitory: bool,
-    pub inertia_curve: [u8; 8], // [DOD FIX] Compressed curve
-    pub ahp_amplitude: u16, // [DOD FIX] 
+    pub inertia_curve: [u8; 8],       // [DOD FIX] Compressed curve
+    pub ahp_amplitude: u16,           // [DOD FIX]
     pub adaptive_leak_min_shift: i32, // [DOD FIX]
     pub adaptive_leak_gain: u16,
     pub adaptive_mode: u8,
@@ -61,7 +61,7 @@ impl ManifestVariant {
             is_inhibitory: self.is_inhibitory as u8,
             inertia_curve: self.inertia_curve, // [DOD FIX]
             ahp_amplitude: self.ahp_amplitude, // [DOD FIX]
-            _pad: [0; 6], // [DOD FIX] Maintain C-ABI size
+            _pad: [0; 6],                      // [DOD FIX] Maintain C-ABI size
             adaptive_leak_min_shift: self.adaptive_leak_min_shift, // [DOD FIX]
             adaptive_leak_gain: self.adaptive_leak_gain,
             adaptive_mode: self.adaptive_mode,

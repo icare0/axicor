@@ -68,9 +68,7 @@ fn test_neuron() -> NeuronType {
     nt.gsop_depression = 40;
     nt.d1_affinity = 128; // 1.0x
     nt.d2_affinity = 128; // 1.0x
-    nt.inertia_curve = [
-        128, 112, 96, 80, 64, 48, 32, 16,
-    ];
+    nt.inertia_curve = [128, 112, 96, 80, 64, 48, 32, 16];
     nt
 }
 

@@ -189,13 +189,17 @@ fn default_prune_threshold() -> i16 {
     15
 }
 fn default_inertia_curve() -> [u8; 8] {
-    [
-        128, 112, 96, 80, 64, 48, 32, 16,
-    ]
+    [128, 112, 96, 80, 64, 48, 32, 16]
 }
-fn default_slot_decay_ltm() -> u8 { 128 }
-fn default_slot_decay_wm() -> u8 { 128 }
-fn default_ltm_slot_count() -> u8 { 8 }
+fn default_slot_decay_ltm() -> u8 {
+    128
+}
+fn default_slot_decay_wm() -> u8 {
+    128
+}
+fn default_ltm_slot_count() -> u8 {
+    8
+}
 
 impl NeuronType {
     /// Total sprouting score weight (should be  1.0).

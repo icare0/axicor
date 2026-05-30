@@ -124,12 +124,18 @@ mod burst_heads_tests {
 
         // На этом тике (ДО сдвига) дистанция до нулевого сегмента должна быть огромной
         let dist_born = h0_born.wrapping_sub(seg_idx);
-        assert!(dist_born > prop, "Fatal: Born spike falsely triggered segment 0");
+        assert!(
+            dist_born > prop,
+            "Fatal: Born spike falsely triggered segment 0"
+        );
 
         // Тик 1: сдвиг
         let h0_tick1 = h0_born.wrapping_add(v_seg); // Ровно 0x00000000
         let dist_tick1 = h0_tick1.wrapping_sub(seg_idx);
-        assert!(dist_tick1 < prop, "Fatal: Spike failed to activate segment 0 after shift");
+        assert!(
+            dist_tick1 < prop,
+            "Fatal: Spike failed to activate segment 0 after shift"
+        );
 
         // Тик 2: быстрый аксон пролетает дальше
         let h0_tick2 = h0_tick1.wrapping_add(v_seg * 2); // 6
@@ -138,7 +144,7 @@ mod burst_heads_tests {
     }
 
     /// Test Vector 2: Sentinel Collision (Death by Old Age)
-    /// Убеждаемся, что старый спайк, приближающийся к 0x80000000, 
+    /// Убеждаемся, что старый спайк, приближающийся к 0x80000000,
     /// никогда не даст дистанцию < prop для реальных дендритов.
     #[test]
     fn test_burst_sentinel_collision() {

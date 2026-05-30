@@ -69,7 +69,10 @@ pub fn parse_brain_config_from_str(content: &str) -> Result<BrainConfig, String>
     let mut seen = std::collections::HashSet::new();
     for zone in &config.zones {
         if !seen.insert(&zone.name) {
-            return Err(format!("CRITICAL INVARIANT BROKEN: Duplicate zone name found: '{}'", zone.name));
+            return Err(format!(
+                "CRITICAL INVARIANT BROKEN: Duplicate zone name found: '{}'",
+                zone.name
+            ));
         }
     }
 
